@@ -1,0 +1,255 @@
+/* Florthoritania additions on top of the ported design CSS.
+   Auth screens, action affordances, empty states, danger button. */
+
+.flo-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px 18px;
+  position: relative;
+  z-index: 1;
+}
+
+.flo-auth-card {
+  width: 100%;
+  max-width: 440px;
+  background: linear-gradient(180deg, var(--bg-2), var(--bg-1));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 32px 32px 28px;
+  box-shadow: var(--shadow-card);
+}
+.flo-auth-card h1 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 36px; font-weight: 400; margin: 0 0 4px; letter-spacing: -.005em;
+}
+.flo-auth-card p.flo-auth-sub {
+  color: var(--ink-3); font-style: italic; margin: 0 0 20px;
+  font-family: "Cormorant Garamond", serif; font-size: 16px;
+}
+.flo-auth-row { display: flex; flex-direction: column; gap: 4px; margin-bottom: 14px; }
+.flo-auth-row label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink-4);
+}
+.flo-input {
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  color: var(--ink); font: inherit; font-size: 14px;
+  padding: 9px 12px; border-radius: var(--radius-sm); outline: 0;
+  font-family: "Spectral", Georgia, serif;
+}
+.flo-input:focus { border-color: var(--brass); }
+.flo-input.flo-input-mono { font-family: "JetBrains Mono", monospace; font-size: 13px; }
+
+.flo-textarea {
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  color: var(--ink); font: inherit;
+  padding: 12px 14px; border-radius: var(--radius-sm); outline: 0;
+  font-family: "Spectral", Georgia, serif;
+  font-size: 14.5px; line-height: 1.6;
+  resize: vertical;
+  min-height: 110px;
+}
+.flo-textarea:focus { border-color: var(--brass); }
+
+.flo-select {
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  color: var(--ink); font: inherit; font-size: 13px;
+  padding: 8px 10px; border-radius: var(--radius-sm); outline: 0;
+}
+
+.flo-auth-actions { display: flex; gap: 8px; margin-top: 18px; align-items: center; }
+.flo-auth-foot { margin-top: 18px; font-size: 12px; color: var(--ink-3); }
+
+.flo-error {
+  background: rgba(214,138,138,.08);
+  border: 1px solid rgba(214,138,138,.3);
+  color: var(--rust);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px; margin-bottom: 12px; font-size: 13px;
+}
+.flo-success {
+  background: rgba(107,214,192,.08);
+  border: 1px solid rgba(107,214,192,.3);
+  color: var(--teal);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px; margin-bottom: 12px; font-size: 13px;
+}
+
+.flo-btn-danger {
+  background: rgba(214,138,138,.1);
+  border: 1px solid rgba(214,138,138,.4);
+  color: var(--rust);
+  box-shadow: none;
+}
+.flo-btn-danger:hover { background: rgba(214,138,138,.18); }
+
+.flo-empty-card {
+  text-align: center;
+  padding: 48px 32px;
+  border: 1px dashed var(--line-2);
+  border-radius: var(--radius);
+  color: var(--ink-3);
+  font-style: italic;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 17px;
+  background: rgba(0,0,0,.06);
+}
+
+.flo-pill-toggle {
+  display: inline-flex; gap: 6px; align-items: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px; color: var(--ink-3);
+  cursor: pointer;
+  user-select: none;
+}
+.flo-pill-toggle input { accent-color: var(--brass); }
+
+.flo-modal-back {
+  position: fixed; inset: 0; z-index: 50;
+  background: rgba(0,0,0,.62);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  display: grid; place-items: center;
+  padding: 24px;
+}
+.flo-modal {
+  width: 100%; max-width: 540px;
+  background: linear-gradient(180deg, var(--bg-2), var(--bg-1));
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.7);
+}
+.flo-modal h2 { font-family: "Cormorant Garamond", serif; font-weight: 500; font-size: 22px; margin: 0 0 14px; }
+.flo-modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
+
+.flo-toolbar {
+  display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+  padding: 12px 14px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+}
+.flo-toolbar .flo-toolbar-spacer { flex: 1; }
+
+.flo-grid-1 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+
+.flo-tag-pill .flo-x:hover { color: var(--rust); }
+
+.flo-link.is-danger { color: var(--rust); }
+.flo-link.is-danger:hover { color: #f0a3a3; }
+
+.flo-row { display: flex; gap: 10px; align-items: center; }
+.flo-row.is-wrap { flex-wrap: wrap; }
+
+/* Settings page */
+.flo-settings-section {
+  background: linear-gradient(180deg, var(--bg-2), var(--bg-1));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 18px;
+}
+.flo-settings-section h2 {
+  font-family: "Cormorant Garamond", serif; font-weight: 500; font-size: 22px;
+  margin: 0 0 14px;
+}
+.flo-form-row {
+  display: grid; grid-template-columns: 160px 1fr; gap: 14px;
+  align-items: center; margin-bottom: 12px;
+}
+@media (max-width: 640px) {
+  .flo-form-row { grid-template-columns: 1fr; }
+}
+.flo-form-row label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ink-4);
+}
+
+/* Map editor cursor for adding pins */
+.flo-map-canvas.is-pinning { cursor: crosshair; }
+.flo-map-canvas.is-pinning .flo-pin { cursor: default; }
+
+/* Theme switcher inline */
+.flo-theme-row {
+  display: inline-flex; gap: 6px; align-items: center;
+}
+.flo-theme-pill {
+  display: inline-flex; gap: 6px; align-items: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px; letter-spacing: .08em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent; color: var(--ink-3); cursor: pointer;
+}
+.flo-theme-pill.is-active {
+  border-color: var(--brass); color: var(--brass);
+  background: rgba(217,180,106,.06);
+}
+
+/* Pulled-quote SVG portrait fallback uses brass */
+.flo-portrait-glyph { color: var(--brass); }
+
+/* Responsive: collapse sidebar text on narrow viewports */
+@media (max-width: 880px) {
+  .flo-app { grid-template-columns: 64px 1fr; }
+  .flo-app .flo-brand-text,
+  .flo-app .flo-nav-label,
+  .flo-app .flo-nav-name,
+  .flo-app .flo-nav-count,
+  .flo-app .flo-user-meta { display: none; }
+}
+
+/* ── Enhanced map ────────────────────────────────────────────────────────── */
+.flo-map-canvas { cursor: grab; }
+.flo-map-canvas.is-grabbing { cursor: grabbing; }
+.flo-map-stage {
+  position: absolute; left: 0; top: 0;
+  transform-origin: 0 0;
+  width: 100%; height: 100%;
+  will-change: transform;
+}
+.flo-map-img {
+  position: absolute; left: 0; top: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+.flo-pin.is-dragging { z-index: 20; }
+.flo-pin.is-dragging .flo-pin-dot { transform: translate(-50%, -50%) scale(1.5); }
+
+.flo-map-layerbar {
+  position: absolute;
+  left: 18px; top: 18px;
+  display: flex; gap: 6px; flex-wrap: wrap;
+  background: rgba(17, 16, 42, .85);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 6px;
+  max-width: 50vw;
+}
+.flo-map-zoombar {
+  position: absolute;
+  left: 18px; bottom: 18px;
+  display: flex; gap: 4px; align-items: center;
+  background: rgba(17, 16, 42, .85);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 4px;
+}
+.flo-map-zoombar .flo-chip { padding: 4px 8px; }
+[data-theme="parchment"] .flo-map-layerbar,
+[data-theme="parchment"] .flo-map-zoombar,
+[data-theme="parchment"] .flo-map-card,
+[data-theme="parchment"] .flo-map-legend {
+  background: rgba(232, 220, 184, .9);
+}
